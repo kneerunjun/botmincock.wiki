@@ -65,12 +65,12 @@ As you can notice that since the number of players who played today weren't exac
 Pending recovery for the day = 290.32 - 242.97 = __47.35  is what is deficit for the day__. This deficit is then equally redistributed amongst players who have played for the day. 47.35 /3 = 16 INR is added to the debit of the players who played.
 
 ```
-Player 1 Debit    : 113.82
-Player 2 Debit    : 113.82
-Player 3 Debit    : 63.33
-Player 4 Debit    : 0.00
+Player 1 Debit          : 113.82
+Player 2 Debit          : 113.82
+Player 3 Debit          : 63.33
+Player 4 Debit          : 0.00
 ------------------- 
-Total for the day : 290
+Recovery for the day    : 290
 ```
 Please note when balancing the recovery deficit the bot will not consider the estimate ratio, but equally distribute the deficit amount among the players who played on the day. This happens everyday using a cronjob at fixed time during the day. 
 
@@ -88,13 +88,13 @@ Please note when balancing the recovery deficit the bot will not consider the es
 ### What if the cronjob misses settling the deficit ?
 ----
 
-Electricity cuts, or unplanned downtimes may affect the cronjob and it effectively can miss settling the deficits for the day. Which means the debits for the day arent really settled. This is not an issue since the following day debits will account for the recovery already done and the day debits is calculated considering what has been already recovered.
+Electricity cuts, or unplanned downtimes may affect the cronjob and it effectively can miss settling the deficits for the day. Which means the debits for the day __aren't really settled__. This is not an issue since the following day debits will account for the recovery already done and the day debits is calculated considering what has been already recovered.
 
 ### Daily cycle of re-calculating debits, corrections :
 ---
 
 Lets say on day one the manager added new expenses amounting = 3800 towards the purchase of shuttle boxes. 
-Total expenses on day 02 = 9000 - 290 +3800 = __12510__
+Total expenses on day 02 = 9000 - 290 + 3800 = __12510__
 
 On day 02 player 04 decides to turn up as usual.
 ```
@@ -104,11 +104,43 @@ Player 3    : Present
 Player 4    : Present
 ```
 
+Notice how the expenses are divided by the number of days remaining. 
 ```
-Player 1 Debit    : (12510/30)*(31/92) = 141
-Player 2 Debit    : (12510/30)*(31/92) = 141
-Player 3 Debit    : (12510/30)*(15/92) = 71
-Player 4 Debit    : (12510/30)*(15/92) = 71
+Player 1 Debit          : (12510/30)*(31/92) = 141
+Player 2 Debit          : (12510/30)*(31/92) = 141
+Player 3 Debit          : (12510/30)*(15/92) = 71
+Player 4 Debit          : (12510/30)*(15/92) = 71
 ------------------- 
-Total for the day : 424
+Recovery for the day    : 424
+```
+On day 03  player 02 decides not to play 
+
+```
+Player 1    : Present
+Player 2    : Absent
+Player 3    : Present
+Player 4    : Present
+```
+
+Total expenses = 12510 -424 = 11683
+
+```
+Player 1 Debit          : (11683/29)*(31/92) = 135
+Player 2 Debit          : Absent
+Player 3 Debit          : (11683/29)*(15/92) = 66
+Player 4 Debit          : (11683/29)*(15/92) = 66
+------------------- 
+Recovery for the day    : 267
+```
+
+Cron job pitches in and redistributes the deficit among the players who played
+Recovery deficit = (11683/29)-267 = 135
+
+```
+Player 1 Debit          : (11683/29)*(31/92) = 210
+Player 2 Debit          : Absent
+Player 3 Debit          : (11683/29)*(15/92) = 111
+Player 4 Debit          : (11683/29)*(15/92) = 111
+------------------- 
+Recovery for the day    : 432
 ```
