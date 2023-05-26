@@ -145,9 +145,18 @@ Player 4 Debit          : (11683/29)*(15/92) = 111
 Recovery for the day    : 432
 ```
 
+### Can a player change the estimate in the month ?
+-----
+
+Short answer - __NO__
+
+There is currently no such provision to change the estimate after the first valid response to poll. But in the future if the populatr demands says so we can see if this can be accomodated.
+
 ### When a player does not answer poll / provide estimates:
 ----
 
-This is the classical case when a player misses to provide estimates, or does not respond to polls. Not doing so would mean there isnt an estimate for the user at all. If such a player then wishes to play and marks his attendance, the bot will consider a default playdays estimate for the user. 
+This is the classical case when a player misses to provide estimates, or does not respond to polls. Not doing so would mean there isn't an estimate for the user at all. If such a player then wishes to play and marks his attendance, the bot will consider a default playdays estimate for the user. 
 
 > Default play days estimate = full month 
+
+Attending any more days of club play in the month following the first mark of attendance the bot will consider this as the estimate. 
