@@ -144,3 +144,7 @@ Player 4 Debit          : (11683/29)*(15/92) = 111
 ------------------- 
 Recovery for the day    : 432
 ```
+
+### When a player does not answer poll / provide estimates:
+----
+
