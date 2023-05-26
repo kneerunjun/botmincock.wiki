@@ -148,3 +148,6 @@ Recovery for the day    : 432
 ### When a player does not answer poll / provide estimates:
 ----
 
+This is the classical case when a player misses to provide estimates, or does not respond to polls. Not doing so would mean there isnt an estimate for the user at all. If such a player then wishes to play and marks his attendance, the bot will consider a default playdays estimate for the user. 
+
+> Default play days estimate = full month 
